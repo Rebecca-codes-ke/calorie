@@ -1,0 +1,67 @@
+{% extends 'calorieapp/base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="calorie-display text-center">
+            <h1>Today's Calories: {{ total_calories }}</h1>
+            <p class="mb-0">{{ today|date:"F j, Y" }}</p>
+        </div>
+
+        <div class="d-grid gap-2 d-md-flex justify-content-md-end mb-3">
+            <a href="{% url 'add_food' %}" class="btn btn-primary me-md-2">Add Food</a>
+            <a href="{% url 'reset_calories' %}" class="btn btn-outline-danger" 
+               onclick="return confirm('Are you sure you want to reset today's calories?')">
+                Reset Today
+            </a>
+        </div>
+
+        <h3>Today's Food Items</h3>
+        {% if today_foods %}
+            {% for food in today_foods %}
+                <div class="food-item">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-1">{{ food.name }}</h5>
+                            <small class="text-muted">Added: {{ food.date_added|time }}</small>
+                        </div>
+                        <div>
+                            <span class="badge bg-primary rounded-pill">{{ food.calories }} cal</span>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="alert alert-info">
+                No food items added today. <a href="{% url 'add_food' %}">Add your first food item!</a>
+            </div>
+        {% endif %}
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Quick Actions</h5>
+                <div class="d-grid gap-2">
+                    <a href="{% url 'add_food' %}" class="btn btn-primary">Add Food Item</a>
+                    <a href="{% url 'food_list' %}" class="btn btn-outline-secondary">View All Foods</a>
+                    <a href="{% url 'reset_calories' %}" class="btn btn-outline-danger" 
+                       onclick="return confirm('Are you sure you want to reset today's calories?')">
+                        Reset Today's Calories
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card mt-3">
+            <div class="card-body">
+                <h5 class="card-title">Calorie Information</h5>
+                <ul class="list-unstyled">
+                    <li><strong>Today's Total:</strong> {{ total_calories }} cal</li>
+                    <li><strong>Items Today:</strong> {{ today_foods|length }}</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
